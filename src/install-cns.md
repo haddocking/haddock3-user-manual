@@ -14,7 +14,7 @@ haddock3 comes with pre-compiled CNS executables, installed automatically with `
 | macOS | Apple silicon (M1/M2/...) | `arm64-darwin.bin` |
 | macOS | Intel | `x86_64-darwin.bin` |
 
-They are located in the `haddock/cns/bin/` directory of the haddock3 installation and are built from the [haddocking/cns](https://github.com/haddocking/cns) repository, where they can also be downloaded from the [releases page](https://github.com/haddocking/cns/releases).
+They are located in the `haddock/cns/bin/` directory of the haddock3 installation and are built from the HADDOCK-patched CNS sources.
 haddock3 always uses the executable matching your system, so there is no need to compile CNS yourself on these architectures.
 
 To see which executable haddock3 will use:
@@ -54,7 +54,6 @@ With `mode = "mpi"` on an unsupported architecture, `CNS_EXEC` must also be set 
 ### Compiling CNS on your own
 
 Please see the [up-to-date installation procedure of CNS here](https://github.com/haddocking/haddock3/blob/main/docs/pages/CNS.md), where you will find specific guides and troubleshooting sections.
-The HADDOCK-patched CNS sources are also available in the [haddocking/cns](https://github.com/haddocking/cns) repository.
 
 On one of the four supported architectures, to use your own executable instead of the pre-compiled one (for example a build with a new feature, or one compiled for your specific hardware), replace the corresponding file in `haddock/cns/bin/`:
 
