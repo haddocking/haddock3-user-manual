@@ -165,6 +165,13 @@ while also adjusting the resolution with the `scale` parameter:
 haddock3-analyse -r my-run-folder -m 2 5 6 --format pdf --scale 2.0
 ```
 
+Formats other than HTML need the optional `kaleido` package, which itself needs Google Chrome or Chromium:
+
+```bash
+pip install 'kaleido>=1'
+plotly_get_chrome   # only if neither Chrome nor Chromium is installed
+```
+
 ### The analysis folder
 
 After running `haddock3-analyse` you can check the content of the `analysis` directory in your run folder.
