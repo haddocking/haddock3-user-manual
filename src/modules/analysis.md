@@ -246,8 +246,15 @@ This module is responsible for scanning all possible DNA base pairs mutations at
 of the models generated in the previous step of the workflow. The DNA is assumed to be double helix, defined as a single chain 
 and the interface is detected between the DNA and other molecules. For each model, the module
 will mutate the interface base pairs and calculate the energy differences
-between the wild type and the various mutants (all base pair possibilities are tested (DA-DA,DC-DG,DG-DC,DT-DA), 
+between the wild type and the various mutants (all base pair possibilities are tested (DA-DT, DC-DG, DG-DC, DT-DA), 
 thus providing a measure of the impact of such mutation.
+
+Each base pair is mutated in two steps, each followed by a CNS energy minimisation: first the
+purine of the original base pair is mutated and the structure is minimised, then its partner is
+mutated in that minimised structure and the model is minimised and scored again. The energies
+reported are those of this second step. All mutants of a model are compared with the same
+wild-type reference, the wild type minimised twice, so that the mutant and the wild type go
+through the same protocol.
 
 If cluster information is available, the module will also calculate the
 average energy difference for each cluster of models.
@@ -258,7 +265,7 @@ average energy difference for each cluster of models.
 
 The most important parameters for the ``[dnascan]`` module are:
 
-- `scan_residue`: the probe residue used for the scanning (A,C,G,U by default)
+- `scan_bases`: the target bases used for the scanning (DA, DC, DG, DT by default)
 - `resdic_`: list of residues to be mutated (by default all the interface residues). For example, to mutate only residues 2 and 3 of chain A, add resdic_A = [2,3]
 - `plot`: plot scanning data (default: False)
 
@@ -267,7 +274,7 @@ More information about ``[dnascan]`` parameters can be accessed [here](https://w
 haddock3-cfg -m dnascan
 ```
 
-Here is an example configuration file snapshot performing RNA scanning on all RNA interface residues detected using a 3.9Å distance cutoff.
+Here is an example configuration file snapshot performing DNA scanning on all DNA interface base pairs detected using a 3.9Å distance cutoff.
 In this particular example all minimised, mutated models are saved (`output_mutants = true`).
 
 ```toml
