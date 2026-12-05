@@ -38,6 +38,7 @@ Given a PDB file, `calc_accessibility` will calculate the relative accessibility
 the side chains and return a list of surface-exposed residues.
 
 Nucleic acid bases are considered to be always accessible.
+From release 2026.12.0, all [supported modified amino acids](./supported_particles.md#supported-modified-amino-acids) are handled; older releases could fail on them.
 
 This command is particularly useful when little interface information is available for one biomolecule and one wants to identify (and then target) all the surface exposed residues on a certain protein.
 
@@ -69,6 +70,9 @@ surface exposed passive residues within a 6.5A radius from the active residues.
 
 When provided with a list of surface residues, `passive_from_active` will filter the list for those
 that are within 6.5A from the active residues.
+
+The surface is computed in the same way as by `calc_accessibility`, for the chain given with `-c`.
+In releases up to 2026.11.0, the residue numbers of all chains were mixed, and modified amino acids could make the command fail.
 
 **Usage:**
 

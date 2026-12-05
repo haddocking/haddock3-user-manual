@@ -74,6 +74,9 @@ Notes:
   linked to the protein.
 * `A26S` with A2G as the acceptor corresponds to sialyl-Tn,
   SIA alpha(2,6) alpha-GalNAc, which can be built on THR or SER together with `A1T` or `A1S`.
+* From release 2026.12.0, alpha-D sugars are linked to THR and SER (`A1T`, `A1S`),
+  the C1-O-CB angle of beta O-glycans (`B1T`, `B1S`) is corrected, and the sialic
+  acid linkage patches (`A23`, `A26S`, `A28S`) keep the configuration of SIA C2.
 
 ### Supported ions
 | Element | Residue / atom name |
@@ -165,6 +168,9 @@ All supported modified amino acids are in this list and must be defined as **ATO
 * **CFE**: CYS with an iron sulfur cluster. HADDOCK will automatically search for closeby CYF residues and created bonds with the iron cluster.
 
     Atoms: N,HN,CA,HA,CB,HB1,HB2,SG,FE1,SF1,FE2,SF2,C,O
+* **CIR**: citrulline (PDB atom names, `C3` instead of `CB`). Peptide bonds of citrulline, in particular after a GLY, are correctly built from release 2026.12.0.
+
+    Atoms: N,HN,CA,HA,C3,H31,H32,C4,H41,H42,C5,H51,H52,N6,H6,C7,O7,N8,H81,H82,C,O
 * **CSP**: phosphorylated CYS.
 
     Atoms: N,HN,CA,HA,CB,HB1,HB2,SG,P,O1P,O2P,O3P,C,O
@@ -192,6 +198,9 @@ All supported modified amino acids are in this list and must be defined as **ATO
 * **HYP**: 4R-hydroxyproline.
 
     Atoms: N,CA,HA,CB,HB1,HB2,CG,OG1,HG1,HG2,CD,HD1,HD2,C,O
+* **LYZ**: 5-hydroxylysine, (2S,5R) (PDB atom names). It replaces the `HLY` residue of releases up to 2026.11.0, which had its hydroxyl on the wrong carbon.
+
+    Atoms: N,HN,CA,HA,CB,HB1,HB2,CG,HG1,HG2,CD,HD,OH,HH,CE,HE1,HE2,NZ,HZ1,HZ2,HZ3,C,O
 * **M3L**: trimethyl LYS.
 
     Atoms: N,HN,CA,HA,CB,HB1,HB2,CG,HG1,HG2,CD,HD1,HD2,CE1,HE1,HE2,NZ,HZ1,HZ2,CM1,HM11,HM12,HM13,CM2,HM21,HM22,HM23,CM3,HM31,HM32,HM33,C,O
