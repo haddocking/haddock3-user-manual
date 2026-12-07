@@ -247,14 +247,6 @@ In [BonvinLab](https://www.bonvinlab.org), a number of complementary web servers
 
 [ARCTIC-3D](https://wenmr.science.uu.nl/arctic3d/), standing for Automatic Retrieval and Clustering of Interfaces in Complexes, is a data mining algorithm that searches for experimental interfaces in the PDB and cluster interaction sites together. It is also able to directly generate AIRs for haddock3.
 
-### [CPORT](https://wenmr.science.uu.nl/services/CPORT/)
-
-[CPORT](http://alcazar.science.uu.nl/services/CPORT/) is an algorithm for the prediction of protein-protein interface residues. It combines six interface prediction methods into a consensus predictor.
-
-Tutorials using CPORT:
-
-- [HADDOCKing of the p53 N-terminal peptide to MDM2](https://www.bonvinlab.org/education/molmod/docking/)
-
 ### [DISVIS](https://wenmr.science.uu.nl/disvis/)
 
 [DISVIS](https://wenmr.science.uu.nl/disvis/) visualizes and quantifies the information content of distance restraints between macromolecular complexes.
@@ -264,6 +256,10 @@ Tutorial describing DisVis:
 - [DisVis tutorial](https://www.bonvinlab.org/education/Others/disvis-webserver/)
 - [HADDOCK2.4 tutorial for the use of MS crosslinks](https://www.bonvinlab.org/education/HADDOCK24/HADDOCK24-Xlinks/#setting-up-the-docking-with-the-disvis-derived-interfaces-scenario-2)
 - [Integrative modelling of the RNA polymerase III apo complex](https://www.bonvinlab.org/education/HADDOCK24/RNA-Pol-III)
+
+### [WHISCY](https://wenmr.science.uu.nl/whiscy/)
+
+[WHISCY](https://wenmr.science.uu.nl/whiscy/) predicts protein-protein interface residues from surface conservation, combined with residue interface propensities and a surface smoothing step. It outputs lists of active and passive residues for HADDOCK.
 
 <hr>
 
