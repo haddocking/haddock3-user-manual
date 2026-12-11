@@ -14,6 +14,7 @@ Here are some useful links to software that can be useful to solve your research
 - [proABC-2](https://github.com/haddocking/proABC-2): Deep learning framework to predict antibody paratope residues
 - [DisVis](https://github.com/haddocking/disvis): Visualisation of conformational space restriction by distance restraints
 - [DeepRank-GNN-ESM](https://github.com/haddocking/DeepRank-GNN-esm): Deep learning framework for scroing protein-protein interaction docking poses.
+- [DeepRank-Ab](https://github.com/haddocking/deeprank-ab): Geometric deep learning scoring function for antibody-antigen docking models.
 
 ### Useful utilities
 
