@@ -73,6 +73,7 @@
     - [Glycans](./bpg/glycans.md)
     - [Peptides](./bpg/peptides.md)
     - [DNA / RNA](./bpg/dna.md)
+    - [Coarse-graining](./bpg/cg.md)
     - [Proteins](./bpg/proteins.md)
     - [Clustering complexes](./bpg/clustering.md)
     - [Analysing results](./bpg/analysis.md)

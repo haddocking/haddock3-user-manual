@@ -6,7 +6,7 @@ between the Polycomb repressive complex 1 (PRC1) ubiquitination module and a nuc
 
 The coarse-graining implementation in HADDOCK3, illustrated among others with this particular complex is described in the following article:
 
-* R. Versini, V.G.P. Reys, A. Kravchenko, R.V. Honorato and **A.M.J.J. Bonvin**. [Integrating the MARTINI2 Coarse-Grained Force Field into HADDOCK3 for Faster Modelling of Large Biomolecular Complexes](https://doi.org/10.64898/2026.04.25.720800). _BioRxiv_ 10.64898/2026.04.25.720800 (2026)
+* R. Versini, V.G.P. Reys, A. Kravchenko, R.V. Honorato and **A.M.J.J. Bonvin**. [Integrating the MARTINI2 coarse-grained force field into HADDOCK3 for faster modeling of large biomolecular complexes](https://doi.org/10.1002/pro.70793). _Protein Science_, *35*, e70793 (2026)
 
 
 
