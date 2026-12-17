@@ -74,6 +74,7 @@
     - [Peptides](./bpg/peptides.md)
     - [DNA / RNA](./bpg/dna.md)
     - [Proteins](./bpg/proteins.md)
+    - [Chirality](./bpg/chirality.md)
     - [Clustering complexes](./bpg/clustering.md)
     - [Analysing results](./bpg/analysis.md)
 
