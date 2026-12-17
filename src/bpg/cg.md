@@ -25,7 +25,7 @@ Compared to an all-atom workflow, a coarse-grained workflow has two additional m
 [topoaa]
 
 [topocg]
-cgffversion = "martini2" # defalut value
+cgffversion = "martini2" # default value
 
 [rigidbody]
 ambig_fname = "data/ambig.tbl"
