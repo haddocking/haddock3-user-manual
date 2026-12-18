@@ -77,6 +77,7 @@
     - [DNA / RNA](./bpg/dna.md)
     - [Coarse-graining](./bpg/cg.md)
     - [Proteins](./bpg/proteins.md)
+    - [Chirality](./bpg/chirality.md)
     - [Clustering complexes](./bpg/clustering.md)
     - [Analysing results](./bpg/analysis.md)
 
