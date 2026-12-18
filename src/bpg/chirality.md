@@ -33,7 +33,7 @@ _cns_mtf.title
   D-amino acid detected for ASP 4 of chain B
 ...
 ```
-If you expect the input PDB model does not have clean geometry, it's a good idea to run a short `mdref` on it (in isolation, without a docking partner) to resolve minor clashes and make sure the geometry is correct.
+
 <hr>
 
 ### Dihedral angle restraints for D-amino acids
