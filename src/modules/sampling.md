@@ -3,6 +3,7 @@
 - [`[rigidbody]` module](#rigidbody-module)
 - [`[lightdock]` module](#lightdock-module)
 - [`[gdock]` module](#gdock-module)
+- [`[disvis]` module](#disvis-module)
 
 ## `[rigidbody]` module
 
@@ -143,5 +144,90 @@ sampling = 1000
 [caprieval]
 # ...
 ```
+
+<hr>
+
+## `[disvis]` module
+
+The `[disvis]` module generates the complexes of two molecules with [DisVis](https://github.com/haddocking/disvis), by a full 6D search of rotations and translations.
+It keeps the complexes consistent with most of the ambiguous restraints and, by default, passes on the centers of their clusters.
+It is an alternative to `[rigidbody]` for the initial sampling stage.
+
+Unlike `[rigidbody]`, `[disvis]` requires an `ambig_fname` restraints file.
+
+When the input molecules are ensembles, a separate search is run for each combination of their models (all combinations with `crossdock = true`, else models paired by index).
+Their complexes are pooled: the threshold of consistent restraints is taken over all searches, and they are clustered together, so that up to `sampling` models are passed on in total.
+
+The models are written largest cluster first, and their score is minus the number of restraints their complex (the cluster center) is consistent with.
+When there are fewer clusters than `sampling`, `fill_clusters = true` adds other members of the clusters after the centers, up to `sampling`: the second member of each cluster, then the third, and so on.
+On the HADDOCK3 examples with fewer clusters than `sampling`, this improved the top-ranked final cluster in four of five cases (not for protein-peptide); it needs more benchmarking.
+
+A `[seletop]` step directly after `[disvis]` therefore selects the models consistent with the most restraints and, among those (often many with the same number), the largest clusters first.
+This number of restraints says little about the quality of a model.
+To rank the models on the HADDOCK score before `[seletop]`, add a short `[emref]` with the restraints and few minimisation steps (see the example below).
+On one test case (E2A-HPR, with a 10-model HPR ensemble) this ranked more near-native models at the top than the disvis score did (4 instead of 2 of the top 10), while `[emscoring]`, without the restraints, ranked fewer.
+This needs more benchmarking.
+
+For a small molecule, such as a ligand of a few tens of atoms, lower `min_interaction` (e.g. to 100): the default minimum volume of interaction (300 A<sup>3</sup>) may not be reached, and then no complex is found.
+
+### Installation
+
+DisVis is an optional dependency of haddock3 and requires Python >= 3.11. Install haddock3 with the `disvis` extra, in your haddock3 virtual environment:
+
+```bash
+# from PyPI
+pip install 'haddock3[disvis]'
+
+# or from the haddock3 source code directory
+pip install '.[disvis]'
+```
+
+The search runs on `ncores` processes. To run it on an OpenCL GPU (`gpu = true`), also install the `gpu` extra of DisVis (`pip install 'disvis[gpu]'`; `pyvkfft` is built from source, see the [DisVis installation instructions](https://github.com/haddocking/disvis/blob/main/INSTALLATION.md)).
+
+### Notable parameters
+
+The most important parameters for the `[disvis]` module are:
+
+- `ambig_fname`: file containing the ambiguous interaction restraints (required)
+- `sampling`: maximum number of models passed on to the next module (default: 1000)
+- `percentage`: keep the complexes consistent with at least this percentage of the most restraints found (default: 75)
+- `angle`: rotational sampling interval, in degrees, of the 6D search (default: 9.72)
+- `voxelspacing`: voxel spacing, in Å, of the translational search (default: 2.0)
+- `min_interaction`: minimum volume, in Å<sup>3</sup>, of interaction required for a complex (default: 300)
+- `crossdock`: whether to dock all combinations of the input ensembles (default: True)
+- `cluster`: pass on the centers of the clusters of the complexes, instead of all complexes (default: True)
+- `cluster_target`: largest RMSD, in Å, between the complexes of a cluster (default: 6.0)
+- `fill_clusters`: with fewer clusters than `sampling`, also pass on other members of the clusters (default: False)
+- `gpu`: run the DisVis search on an OpenCL GPU (default: False)
+
+More information about `[disvis]` parameters can be retrieved by running:
+
+```bash
+haddock3-cfg -m disvis
+```
+
+Here an example configuration file snapshot of the `[disvis]` module, followed by a short `[emref]` to rank its models on the HADDOCK score before selecting them:
+
+```toml
+# ...
+molecules = [
+ "e2aP_1F3G.pdb",
+ "hpr_ensemble.pdb"
+]
+
+[topoaa]
+[disvis]
+ambig_fname = "e2a-hpr_air.tbl"
+[emref]
+ambig_fname = "e2a-hpr_air.tbl"
+nemsteps = 50
+[seletop]
+select = 200
+[flexref]
+ambig_fname = "e2a-hpr_air.tbl"
+# ...
+```
+
+The HADDOCK3 examples include configuration files using `[disvis]` instead of `[rigidbody]` (`examples/*/*-disvis-*.cfg`).
 
 <hr>

@@ -15,6 +15,7 @@ pip install haddock3
 To obtain them, you should [install haddock3 from the source code (as described below)](#download-haddock3-source-code).
 
 **Note** that the `[deeprank]` scoring module needs an optional dependency, installed with `pip install 'haddock3[deeprank-gnn-esm]'` (see [its installation instructions](./modules/scoring.md#installation)).
+Similarly, the `[disvis]` sampling module needs `pip install 'haddock3[disvis]'`, with Python >= 3.11 (see [its installation instructions](./modules/sampling.md#installation)).
 
 **DISCLAMER**:
 By running this command, you will download a compiled executable of CNS (Crystallographic and NMR System) which is free of use for non-profit applications.
