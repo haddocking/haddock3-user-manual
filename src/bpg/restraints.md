@@ -250,6 +250,7 @@ In [BonvinLab](https://www.bonvinlab.org), a number of complementary web servers
 ### [DISVIS](https://wenmr.science.uu.nl/disvis/)
 
 [DISVIS](https://wenmr.science.uu.nl/disvis/) visualizes and quantifies the information content of distance restraints between macromolecular complexes.
+In HADDOCK3, DisVis can also be used directly as the sampling step, with the [`[disvis]` module](../modules/sampling.md#disvis-module).
 
 Tutorial describing DisVis:
 
