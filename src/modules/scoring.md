@@ -6,6 +6,7 @@
   - [`[prodigyprotein]`](#prodigyprotein-module)
   - [`[prodigyligand]`](#prodigyligand-module)
 - [`[deeprank]` module](#deeprank-module)
+- [`[deeprankab]` module](#deeprankab-module)
 
 ## `[emscoring]` module
 
@@ -200,6 +201,78 @@ More information about `[deeprank]` parameters can be retrieved by running:
 
 ```bash
 haddock3-cfg -m deeprank
+```
+
+<hr>
+
+## `[deeprankab]` module
+
+Deep learning scoring of antibody-antigen complexes with DeepRank-Ab.
+
+This module scores the models with DeepRank-Ab ([GitHub](https://github.com/haddocking/deeprank-ab), [PyPI package](https://pypi.org/project/deeprank-ab/)), a geometric deep learning model dedicated to antibody-antigen complexes that predicts the DockQ score of a model.
+It uses protein language model (ESM) embeddings, the CDRs of the antibody and an atom-level graph of the antibody-antigen interface.
+The models are ranked by their predicted DockQ (larger is better). As HADDOCK3 sorts models by increasing score, the score given to a model is minus its predicted DockQ.
+A model without contacts between the antibody and the antigen cannot be scored and gets a DockQ of 0.
+
+#### Installation
+
+DeepRank-Ab is an optional dependency of haddock3, and **runs only on x86-64 Linux**: it ships the `hmmscan` and `voronota` programs as x86-64 Linux executables.
+On other systems (e.g. macOS, or Linux on ARM) the module stops with an error. The DeepRank-Ab Docker image does not give reliable results on Apple Silicon Macs either, as it then runs under emulation (see [haddocking/deeprank-ab#69](https://github.com/haddocking/deeprank-ab/issues/69)).
+
+To use the `[deeprankab]` module, install haddock3 with the `deeprank-ab` extra, in your haddock3 virtual environment:
+
+```bash
+# from PyPI
+pip install 'haddock3[deeprank-ab]'
+
+# or from the haddock3 source code directory
+pip install '.[deeprank-ab]'
+```
+
+As for the `[deeprank]` module, this installs PyTorch (install the CPU-only PyTorch first on a machine without GPU), and the ESM model (about 2.5 GB) is downloaded at its first use into `~/.cache/torch/hub/checkpoints`. Both modules use the same ESM model file.
+
+Only amino acids are used for the prediction: waters, ions and ligands are left out, modified amino acids are kept.
+
+A detailed explanation about DeepRank-Ab can be found in:
+
+- Xu X, Coratella I, Reys V, Bonvin A.M.J.J.: DeepRank-Ab: a scoring function for antibody-antigen complexes based on geometric deep learning. Communications Biology, 9, 1160 (2026) ([10.1038/s42003-026-10408-4](https://doi.org/10.1038/s42003-026-10408-4))
+
+#### Notable parameters
+
+The heavy, light and antigen chains are detected with ANARCI on the first model and used for all models.
+They can also be given with the following parameters (empty by default, meaning detected):
+
+- `heavy_chain_id`: chain ID of the antibody heavy chain;
+- `light_chain_id`: chain ID of the antibody light chain;
+- `antigen_chain_id`: chain ID of the antigen.
+
+In HADDOCK models, the heavy and light chains of an antibody are usually merged into a single chain.
+DeepRank-Ab splits such a chain into its heavy and light domains before scoring; to give it yourself, use the same chain ID for both, e.g.:
+
+```toml
+[deeprankab]
+heavy_chain_id = "A"
+light_chain_id = "A"
+antigen_chain_id = "B"
+```
+
+An antigen made of several chains is scored as one.
+
+#### Output files
+
+Besides the usual `deeprankab.tsv` file with the scores of the models, the module writes `deeprankab_predictions.csv` in its step folder, with per model:
+
+- `pdb_id`: the model name;
+- `predicted_dockq`: the predicted DockQ (`NA` for a model without antibody-antigen contacts);
+- `HL_contact_flag`: `ok`, `low_HL_contacts` when the heavy and light chains have few contacts, or `not_applicable`;
+- `vdw_clash_flag`: `ok`, `potential_clash`, or `not_checked`.
+
+An example is provided in `examples/scoring/deeprankab-test.cfg` of the haddock3 repository.
+
+More information about `[deeprankab]` parameters can be retrieved by running:
+
+```bash
+haddock3-cfg -m deeprankab
 ```
 
 <hr>
