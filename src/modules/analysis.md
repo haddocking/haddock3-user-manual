@@ -92,7 +92,7 @@ These files are at the core of the [analysis report produced by HADDOCK3](../cli
 The most important parameters for the ``[caprieval]`` module are:
 
 - `allatoms`: whether to use all the atoms for the analysis (default: False)
-- `reference_fname`: the reference structure to compare the models to. It can be the reference structure of the complex or another model (for example, an Alphafold model).
+- `reference_fname`: the reference structure to compare the models to. It can be the reference structure of the complex or another model (for example, an Alphafold model). It must not contain residues with an insertion code (see [PDB format](../structure_requirements.md#pdb-format)).
 - `receptor_chain`: the chain to be considered as the receptor (default: A)
 - `ligand_chains`: the chains to be considered as the ligands (default: all but the receptor chain)
 - `keep_hetatm`: when set to `true`, this parameter allows to keep HETATM from the input reference file. Otherwise they are removed.
@@ -221,7 +221,7 @@ The following files will appear in the module\'s folder among the others:
 
 #### Notable parameters
 
-* `reference_fname`: Path to the reference PDB structure - mandatory! 
+* `reference_fname`: Path to the reference PDB structure - mandatory! It must not contain residues with an insertion code (see [PDB format](../structure_requirements.md#pdb-format)).
 * `filter_by`: List of metrics to filter on. Valid values: `rmsd`, `irmsd`,
   `lrmsd`, `ilrmsd`, `fnat`, `dockq`. (default: `["rmsd"]`).
 * `{metric}_filter_cutoff`: Threshold value for the corresponding metric,

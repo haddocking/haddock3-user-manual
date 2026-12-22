@@ -18,7 +18,7 @@ Two appoaches can then be used:
 
 Generating restraints guiding the antibody CDR loops towards surface residues on the antigen side is a solution that will sample the entire surface of the antigen. For this, two major information must be extracted:
 
-- The residue indices of the antibody CDR loops: can be predicted using bioinformatics tools for paratope prediction such as [proABC2](https://wenmr.science.uu.nl/proabc2).
+- The residue indices of the antibody CDR loops: can be predicted using bioinformatics tools for paratope prediction such as [proABC2](https://wenmr.science.uu.nl/proabc2). Antibody structures often have residues with an insertion code (Kabat or Chothia numbering), which haddock3 does not accept: renumber them first (see [PDB format](../structure_requirements.md#pdb-format)), and use the new numbering for the CDR residues.
 - The surface residue indices of the antigen: can be predicted computed using `haddock3-restraints calc_accessibility antigen.pdb`.
 
 Defining the CDR loops as `active` residues and all surface residues on the antigen as `passive`, we can create an ambiguous restraints file `ambig.tbl`, that will guide the docking sampling the entire surface of the antigen while making sure the CDR loops are interacting. For more details on how to generate restraints, please refer to the `haddock3-restraints` documention.

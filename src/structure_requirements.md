@@ -34,6 +34,11 @@ There are a few points to pay attention to when preparing the PDBs for HADDOCK.
 * If your input molecule consists of multiple chains with overlapping numbering you will have to renumber those (or shift the numbering of some parts) in order to avoid overlapping numbering.
  HADDOCK will treat each molecule with a single chainID and overlap in numbering will lead to problems.
 
+* Residues with an insertion code (e.g. residue `52A`, common in antibodies numbered with the Kabat or Chothia schemes) are not supported: several steps identify residues by their number only, so that residues `52` and `52A` would be merged.
+ Since version 2026.11.0, haddock3 stops before the run starts when an input molecule contains insertion codes (also with `preprocess = true`), and lists the affected residues.
+ Reference structures given with `reference_fname` in `[caprieval]` and `[caprifilter]` are checked in the same way.
+ Renumber such residues with [`pdb_fixinsert`](./pdbtools.md#pdb_fixinsert), and apply the same renumbering to your restraint files and reference structures.
+
 * Higher-resolution crystal structures often contain multiple occupancy side-chain conformations, which means one residue might have multiple conformations present in the crystal structure, each with a partial occupancy.
  The definition of alternative conformations is often reflected by the presence of a `A` and `B` before the residue name for the atoms having multiple conformations.
  To avoid problems, only one conformation should be retained (the web server will raise an error for such cases).
